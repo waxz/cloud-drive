@@ -5,15 +5,8 @@ storage backend [storagesdk](https://github.com/waxz/storagesdk) supports, and
 users reach them over **WebDAV** and an **S3-compatible API**. A minimal admin
 panel at `/admin` manages backends, users, passwords, limits and permissions.
 
-```
- WebDAV clients ──┐                          ┌── R2 (Worker binding, native)
- (Finder, rclone, │   ┌──────────────────┐   ├── S3-style: R2, S3, Tigris, MinIO, B2, Neon, …
-  Cyberduck, …)   ├──▶│ Cloudflare Worker│──▶├── Azure Blob, Google Cloud Storage
- S3 clients ──────┤   │ /dav   /   /admin│   ├── Git-backed: GitHub, Code Storage, Mesa
- (aws, rclone, …) │   └────────┬─────────┘   └── WebDAV server, Vercel Blob
- Browser ─────────┘            │                  (via @storagesdk adapters)
-                               └── KV: settings, users, usage
-```
+![](./docs/drive-overview.jpg)
+
 
 [Cloud Doc](https://github.com/waxz/cloud-doc) is a collaborative wiki on
 Durable Objects and D1 that can store its files and page history in
